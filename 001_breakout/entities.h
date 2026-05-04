@@ -52,6 +52,10 @@ class Ball {
                 DrawCircleV(position, radius, color);
 
             }
+            void SpeedUp() {
+                speed.x *= 1.1f; // ускорение на 10%
+                speed.y *= 1.1f;
+            }
 };
 
 class BrickManager {
