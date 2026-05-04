@@ -1,4 +1,5 @@
 #include "raylib.h"
+
 class Paddle {
     public:
     Rectangle rect;

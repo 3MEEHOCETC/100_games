@@ -10,22 +10,14 @@ const int brickCols = 10;
 const float paddleSpeed = 8.0f;
 const float ballSpeed = 6.0f;
 
-struct Brick {
-    Rectangle rect;
-    bool active;
-    };
+
 
 int main() {
     InitWindow(screenWidth, screenHeight, "Maximilian's Breakout #001");
 SetTargetFPS(60);
 //Инициализация платформы
-Rectangle paddle = { screenWidth/2.0f - 50, screenHeight - 40, 100, 15};
-
-//Инициализация мяча
-Vector2 ballPosition = {
-    screenWidth/2.0f, screenHeight/2.0f};
-    Vector2 ballSpeedVec = { ballSpeed, -ballSpeed};
-    float ballRadius = 8.0f;
+Paddle player(screenWidth/2.0f - 50, screenHeight - 40, 100, 15, BLACK);
+Ball ball({ screenWidth/2.0f, screenHeight/2.0f} , { ballSpeed, -ballSpeed }, 8.0f, MAROON);
 
     //Инициализация кирпичей
     std::vector<Brick> bricks;
