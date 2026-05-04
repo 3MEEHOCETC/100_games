@@ -1,5 +1,7 @@
 #include "raylib.h"
 #include <vector>
+#include "entities.h"
+
 
 const int screenWidth = 800;
 const int screenHeight = 450;
