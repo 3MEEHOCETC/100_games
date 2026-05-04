@@ -35,59 +35,37 @@ Ball ball({ screenWidth/2.0f, screenHeight/2.0f} , { ballSpeed, -ballSpeed }, 8.
 
             while (!WindowShouldClose()) {
                 if (!gameOver) {
-                    //управление платформой (мышь -> тап)
-                    paddle.x = GetMouseX() - paddle.width/2.0f;
-                    if (paddle.x < 0) paddle.x = 0;
-                    if (paddle.x > screenWidth - paddle.width) paddle.x = screenWidth - paddle.width;
+                    // вызываем методы объектов которые мы написали в entities.h
+                    player.Update();
+                    ball.Update();
 
-                    //Движение мяча
-                    ballPosition.x += ballSpeedVec.x;
-                    ballPosition.y += ballSpeedVec.y;
-
-                    //Отскок от стен
-                    if (ballPosition.x + ballRadius >= screenWidth || ballPosition.x - ballRadius <= 0) ballSpeedVec.x *= -1;
-                    if (ballPosition.y - ballRadius <= 0) ballSpeedVec.y *= -1;
-                    if (ballPosition.y + ballRadius >= screenHeight) gameOver = true; // геймовер
-
-                    // отскок от платформы
-                    if (CheckCollisionCircleRec(ballPosition, ballRadius, paddle)) {
-                        if (ballSpeedVec.y > 0) {
-                            ballSpeedVec.y *= -1;
-                            ballSpeedVec.x = (ballPosition.x - (paddle.x + paddle.width/2.0f)) / (paddle.width/2.0f) * ballSpeed;
-
-                        }
+                    //оставляем в main только взаимодействие между объектами
+                    if (CheckCollisionCircleRec(ball.position, ball.radius, player.rect)) {
+                        ball.speed.y *= -1;
                     }
 
-                    //столкновение с кирпичами
-                    for (auto& brick : bricks) {
-                        if (brick.active && CheckCollisionCircleRec(ballPosition, ballRadius, brick.rect)) {
+                    //взаимодействие с кирпичами (если используешь BrickManager)
+                    for (auto& brick : bricks.bricks) {
+                        if (brick.active && CheckCollisionCircleRec(ball.position, ball.radius, brick.rect)) {
                             brick.active = false;
-                            ballSpeedVec.y *= -1;
-                            break;
-                        }
+                            ball.speed.y *= -1;
+                                            }
                     }
+
+                    if (ballPosition.y + ballRadius >= screenHeight) gameOver = true; // геймовер
                 }
+                    
+
+                    
 
                 BeginDrawing();
                 ClearBackground(RAYWHITE);
 
-                if (!gameOver) {
-                    DrawRectangleRec(paddle, BLACK);
-                    DrawCircleV(ballPosition, ballRadius, MAROON);
+                player.Draw();
+                ball.Draw();
+                bricks.Draw();
 
-                    for (const auto& brick : bricks) {
-                        if (brick.active) DrawRectangleRec(brick.rect, BLUE);
-                    }
-                    } else {
-                        DrawText("GAME OVER", screenWidth/2.0f - 100, screenHeight/2.0f - 20, 40, DARKGRAY);
-                        DrawText("Press MOUSE to RESTART", screenWidth/2.0f - 120, screenHeight/2.0f + 30, 20, DARKGRAY);
-                        if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
-                            gameOver = false;
-                            ballPosition = { screenWidth/2.0f, screenHeight/2.0f };
-                            ballSpeedVec = { ballSpeed, -ballSpeed };
-                            for (auto& brick : bricks) brick.active = true;
-                        }
-                    }
+                
                     EndDrawing();
                             }
         CloseWindow();

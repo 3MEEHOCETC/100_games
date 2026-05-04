@@ -1,4 +1,11 @@
 #include "raylib.h"
+#include <vector>
+
+struct Brick {
+    Rectangle rect;
+    bool active;
+
+};
 
 class Paddle {
     public:
@@ -19,7 +26,7 @@ class Paddle {
     void Draw() {
         DrawRectangleRec(rect, color);
     }
-}
+};
 
 class Ball {
     public:
@@ -40,6 +47,7 @@ class Ball {
         //отскок от потолка
         if (position.y - radius <= 0) speed.y *= -1;
             }
+
             void Draw() {
                 DrawCircleV(position, radius, color);
 
@@ -51,7 +59,7 @@ class BrickManager {
     std::vector<Brick> bricks;
 
     BrickManager(int rows, int cols, float screenWidth) {
-        float brickwidth = screenWidth / cols;
+        float brickWidth = screenWidth / cols;
         float brickHeight = 20;
 
         for (int y = 0; y < rows; y++) {
