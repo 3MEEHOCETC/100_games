@@ -53,8 +53,11 @@ class Ball {
 
             }
             void SpeedUp() {
-                speed.x *= 1.1f; // ускорение на 10%
-                speed.y *= 1.1f;
+                float maxSpeed = 12.0f; //жесткий лимит скорости
+
+                //ускоряем если текущая скорость меньше лимита
+                if (speed.x < maxSpeed && speed.x > -maxSpeed) speed.x *= 1.1f; // ускорение на 10%
+                if (speed.y < maxSpeed && speed.y > -maxSpeed) speed.y *= 1.1f;
             }
 };
 
